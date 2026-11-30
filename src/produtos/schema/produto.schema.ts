@@ -11,7 +11,14 @@ export class Produto {
   preco!: number;
   @Prop({
     required: true,
-    enum: ['Eletrônicos', 'Ferramentas', 'EPI', 'Alcoólico']
+    enum: [
+      'Eletrônicos',
+      'Ferramentas',
+      'EPI',
+      'Alcoólico',
+      'Esportes',
+      'Jogos'
+    ]
   })
   categoria!: string;
   @Prop({ default: 0, min: 0 })

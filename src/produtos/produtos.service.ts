@@ -111,29 +111,50 @@ export class ProdutosService {
     return this.produtos[produtoIndex];
   }
 
-  updateOnePartial(
+  async updateOnePartial(
     id: string,
     produtoDtoPartial: Partial<UpdateProdutoDto>
-  ): Produto | undefined {
-    const produtoIndex = this.produtos.findIndex(
-      (produto) => produto.id === id
+  ): Promise<Produto | undefined | null> {
+    return await this.produtoModel.findByIdAndUpdate(
+      id,
+      {
+        $set: produtoDtoPartial
+      },
+      { new: true, runValidators: true }
     );
-    if (produtoIndex === -1) {
-      return;
-    }
-    console.log(produtoDtoPartial);
-
-    return this.produtos[produtoIndex];
+  }
+  async updateProductWhenFinished(
+    id: string
+  ): Promise<Produto | null | undefined> {
+    return await this.produtoModel.findByIdAndUpdate(
+      id,
+      {
+        $inc: { estoque: -1 }
+      },
+      { new: true }
+    );
   }
 
-  remove(id: string): void {
-    const produtoIndex = this.produtos.findIndex(
-      (produto) => produto.id === id
+  async updateProductDisable(id: string): Promise<Produto | null | undefined> {
+    return await this.produtoModel.findByIdAndUpdate(
+      id,
+      {
+        $set: { ativo: false }
+      },
+      { new: true }
     );
-    if (produtoIndex === -1) {
-      return;
-    }
+  }
+  async updateProductActive(id: string): Promise<Produto | null | undefined> {
+    return await this.produtoModel.findByIdAndUpdate(
+      id,
+      {
+        $set: { ativo: true }
+      },
+      { new: true }
+    );
+  }
 
-    this.produtos.splice(produtoIndex, 1);
+  async remove(id: string): Promise<void> {
+    await this.produtoModel.findByIdAndDelete(id);
   }
 }

@@ -210,17 +210,38 @@ export class ProdutosController {
     return this.produtosService.updateOne(id, dto);
   }
 
+  @Patch('finalizar-compra/:id')
+  async finalizarCompra(@Param('id') id: string) {
+    return await this.produtosService.updateProductWhenFinished(id);
+  }
+
+  @Patch('desativar/:id')
+  async desativarProduto(@Param('id') id: string) {
+    return await this.produtosService.updateProductDisable(id);
+  }
+
+  @Patch('ativar/:id')
+  async ativarProduto(@Param('id') id: string) {
+    return await this.produtosService.updateProductActive(id);
+  }
+
   @Patch(':id')
-  updatePartial(
+  async updatePartial(
     @Param('id') id: string,
     @Body() dto: Partial<UpdateProdutoDto>
   ) {
-    return this.produtosService.updateOnePartial(id, dto);
+    return await this.produtosService.updateOnePartial(id, dto);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id') id: string): void {
-    this.produtosService.remove(id);
+  async softDelete(@Param('id') id: string): Promise<void> {
+    await this.produtosService.updateProductDisable(id);
+  }
+
+  @Delete('hard/:id')
+  @HttpCode(204)
+  async hardDelete(@Param('id') id: string): Promise<void> {
+    await this.produtosService.remove(id);
   }
 }
