@@ -5,6 +5,8 @@ import { ProdutosModule } from './produtos/produtos.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
+import { UsuariosModule } from './usuarios/usuarios.module';
+import { CarrinhosModule } from './carrinhos/carrinhos.module';
 
 @Module({
   imports: [
@@ -21,7 +23,9 @@ import { Connection } from 'mongoose';
         }
       })
     }),
-    ProdutosModule
+    ProdutosModule,
+    UsuariosModule,
+    CarrinhosModule
   ],
   controllers: [AppController],
   providers: [AppService]
