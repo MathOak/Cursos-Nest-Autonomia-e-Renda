@@ -17,7 +17,7 @@ export class ProdutosService {
   private readonly produtos: ProdutoDocument[] = [];
 
   constructor(
-    @InjectModel('Produto') private readonly produtoModel: Model<Produto>
+    @InjectModel(Produto.name) private readonly produtoModel: Model<Produto>
   ) {}
 
   async findAll(query: FiltroProdutoDto): Promise<ProdutoDocument[]> {

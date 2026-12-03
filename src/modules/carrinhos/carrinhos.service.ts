@@ -9,12 +9,14 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Produto } from '../produtos/schema/produto.schema';
 import { Carrinho } from './schemas/carrinho.schema';
+import { Usuario } from '../usuarios/schemas/usuarios.schema';
 
 @Injectable()
 export class CarrinhosService {
   constructor(
-    @InjectModel('produto') readonly produtoModel: Model<Produto>,
-    @InjectModel('carrinho') readonly carrinhoModel: Model<Carrinho>
+    @InjectModel(Produto.name) readonly produtoModel: Model<Produto>,
+    @InjectModel(Carrinho.name) readonly carrinhoModel: Model<Carrinho>,
+    @InjectModel(Usuario.name) readonly usuarioModel: Model<Usuario>
   ) {}
   create(createCarrinhoDto: CreateCarrinhoDto) {
     return 'This action adds a new carrinho' + createCarrinhoDto.produtoId;
@@ -29,7 +31,11 @@ export class CarrinhosService {
   }
 
   findOneByUserId(userId: string) {
-    return this.carrinhoModel.findOne({ usuario: userId });
+    return this.carrinhoModel
+      .findOne({ usuario: userId })
+      .populate('usuario', 'nome email')
+      .populate('itens.produto', 'codigo nome preco categoria estoque imagem')
+      .exec();
   }
 
   update(id: number, updateCarrinhoDto: UpdateCarrinhoDto) {

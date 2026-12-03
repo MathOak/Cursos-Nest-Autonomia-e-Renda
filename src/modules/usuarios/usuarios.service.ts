@@ -8,15 +8,15 @@ import { Model } from 'mongoose';
 @Injectable()
 export class UsuariosService {
   constructor(
-    @InjectModel('Usuario')
+    @InjectModel(Usuario.name)
     readonly usuarioModel: Model<Usuario>
   ) {}
-  create(createUsuarioDto: CreateUsuarioDto) {
-    return this.usuarioModel.create(createUsuarioDto);
+  async create(createUsuarioDto: CreateUsuarioDto) {
+    return await this.usuarioModel.create(createUsuarioDto);
   }
 
-  findAll() {
-    return `This action returns all usuarios`;
+  async findAll() {
+    return await this.usuarioModel.find().exec();
   }
 
   findOne(id: number) {

@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete
+} from '@nestjs/common';
 import { CarrinhosService } from './carrinhos.service';
 import { CreateCarrinhoDto } from './dto/create-carrinho.dto';
 import { UpdateCarrinhoDto } from './dto/update-carrinho.dto';
@@ -12,6 +20,19 @@ export class CarrinhosController {
     return this.carrinhosService.create(createCarrinhoDto);
   }
 
+  @Post('adicionar/:usuarioId/:produtoId/:quantidade')
+  adicionarAoCarrinho(
+    @Param('usuarioId') usuarioId: string,
+    @Param('produtoId') produtoId: string,
+    @Param('quantidade') quantidade: number
+  ) {
+    return this.carrinhosService.adicionarAoCarrinho(
+      usuarioId,
+      produtoId,
+      quantidade
+    );
+  }
+
   @Get()
   findAll() {
     return this.carrinhosService.findAll();
@@ -23,7 +44,10 @@ export class CarrinhosController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCarrinhoDto: UpdateCarrinhoDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateCarrinhoDto: UpdateCarrinhoDto
+  ) {
     return this.carrinhosService.update(+id, updateCarrinhoDto);
   }
 

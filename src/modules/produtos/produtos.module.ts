@@ -9,6 +9,7 @@ import { Produto, ProdutoSchema } from './schema/produto.schema';
     MongooseModule.forFeature([{ name: Produto.name, schema: ProdutoSchema }])
   ],
   providers: [ProdutosService],
-  controllers: [ProdutosController]
+  controllers: [ProdutosController],
+  exports: [MongooseModule]
 })
 export class ProdutosModule {}
