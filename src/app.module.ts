@@ -1,12 +1,12 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ProdutosModule } from './produtos/produtos.module';
+import { ProdutosModule } from './modules/produtos/produtos.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
-import { UsuariosModule } from './usuarios/usuarios.module';
-import { CarrinhosModule } from './carrinhos/carrinhos.module';
+import { UsuariosModule } from './modules/usuarios/usuarios.module';
+import { CarrinhosModule } from './modules/carrinhos/carrinhos.module';
 
 @Module({
   imports: [
