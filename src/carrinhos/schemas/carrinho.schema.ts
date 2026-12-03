@@ -1,7 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import mongoose, { HydratedDocument } from 'mongoose';
-import { Produto } from '../../produtos/schema/produto.schema';
-import { Usuario } from '../../usuarios/schemas/usuarios.schema';
+import mongoose, { HydratedDocument, Types } from 'mongoose';
 
 @Schema({ timestamps: true })
 export class Carrinho {
@@ -11,7 +9,7 @@ export class Carrinho {
     required: true,
     unique: true
   })
-  usuario!: Usuario;
+  usuario!: Types.ObjectId;
 
   @Prop([
     {
@@ -24,7 +22,7 @@ export class Carrinho {
       subtotal: { type: Number, default: 0 }
     }
   ])
-  itens!: { produto: Produto; quantidade: number; subtotal: number }[];
+  itens!: { produto: Types.ObjectId; quantidade: number; subtotal: number }[];
 
   @Prop({ default: 0 })
   totalValor!: number;

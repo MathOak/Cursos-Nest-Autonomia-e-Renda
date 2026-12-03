@@ -6,7 +6,7 @@ import {
 import { CreateCarrinhoDto } from './dto/create-carrinho.dto';
 import { UpdateCarrinhoDto } from './dto/update-carrinho.dto';
 import { InjectModel } from '@nestjs/mongoose';
-import mongoose, { Model, Types } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { Produto } from '../produtos/schema/produto.schema';
 import { Carrinho } from './schemas/carrinho.schema';
 
@@ -28,6 +28,10 @@ export class CarrinhosService {
     return `This action returns a #${id} carrinho`;
   }
 
+  findOneByUserId(userId: string) {
+    return this.carrinhoModel.findOne({ usuario: userId });
+  }
+
   update(id: number, updateCarrinhoDto: UpdateCarrinhoDto) {
     return `This action updates a #${id} ${updateCarrinhoDto.produtoId} carrinho`;
   }
@@ -47,11 +51,12 @@ export class CarrinhosService {
       throw new BadRequestException('Produto inativo no catálogo.');
     if (produto.estoque < quantidade)
       throw new BadRequestException('Estoque insuficiente.');
+    const usuarioObjectId = new Types.ObjectId(usuarioId);
     let carrinho = await this.carrinhoModel
-      .findOne({ usuario: new mongoose.Types.ObjectId(usuarioId) })
+      .findOne({ usuario: usuarioObjectId })
       .exec();
     if (!carrinho)
-      carrinho = new this.carrinhoModel({ usuario: usuarioId } as any);
+      carrinho = new this.carrinhoModel({ usuario: usuarioObjectId });
     const idx = carrinho.itens.findIndex(
       (i) => i.produto.toString() === produtoId
     );
@@ -61,12 +66,12 @@ export class CarrinhosService {
         carrinho.itens[idx].quantidade * produto.preco;
     } else {
       carrinho.itens.push({
-        produto: produto._id as Types.ObjectId,
+        produto: produto._id,
         quantidade,
         subtotal: quantidade * produto.preco
       });
     }
     await carrinho.save(); // Aciona o pre('save') do valorTotal
-    return this.buscarCarrinho(usuarioId);
+    return this.findOneByUserId(usuarioId);
   }
 }
