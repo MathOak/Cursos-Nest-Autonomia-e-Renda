@@ -5,11 +5,13 @@ import {
   Body,
   Patch,
   Param,
-  Delete
+  Delete,
+  UseGuards
 } from '@nestjs/common';
 import { CarrinhosService } from './carrinhos.service';
 import { CreateCarrinhoDto } from './dto/create-carrinho.dto';
 import { UpdateCarrinhoDto } from './dto/update-carrinho.dto';
+import { JwtAuthGuard } from '../../core/guards/jwt-auth.guard';
 
 @Controller('carrinhos')
 export class CarrinhosController {
@@ -34,6 +36,7 @@ export class CarrinhosController {
   }
 
   @Get()
+  @UseGuards(JwtAuthGuard)
   findAll() {
     return this.carrinhosService.findAll();
   }

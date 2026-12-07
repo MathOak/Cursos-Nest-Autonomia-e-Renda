@@ -23,6 +23,13 @@ export class UsuariosService {
     return `This action returns a #${id} usuario`;
   }
 
+  async buscarPorEmailComSenha(email: string) {
+    return await this.usuarioModel
+      .findOne({ email })
+      .select('_id nome email senha')
+      .exec();
+  }
+
   update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
     return `This action updates a #${id} ${updateUsuarioDto.nome} usuario`;
   }

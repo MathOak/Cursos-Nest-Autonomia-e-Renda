@@ -7,6 +7,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
 import { UsuariosModule } from './modules/usuarios/usuarios.module';
 import { CarrinhosModule } from './modules/carrinhos/carrinhos.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -25,7 +26,8 @@ import { CarrinhosModule } from './modules/carrinhos/carrinhos.module';
     }),
     ProdutosModule,
     UsuariosModule,
-    CarrinhosModule
+    CarrinhosModule,
+    AuthModule
   ],
   controllers: [AppController],
   providers: [AppService]
