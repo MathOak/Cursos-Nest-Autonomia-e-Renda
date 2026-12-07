@@ -8,6 +8,8 @@ import { Connection } from 'mongoose';
 import { UsuariosModule } from './modules/usuarios/usuarios.module';
 import { CarrinhosModule } from './modules/carrinhos/carrinhos.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { APP_GUARD } from '@nestjs/core';
+import { JwtAuthGuard } from './core/guards/jwt-auth.guard';
 
 @Module({
   imports: [
@@ -30,6 +32,12 @@ import { AuthModule } from './modules/auth/auth.module';
     AuthModule
   ],
   controllers: [AppController],
-  providers: [AppService]
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard
+    }
+  ]
 })
 export class AppModule {}
