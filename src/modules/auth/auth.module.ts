@@ -5,16 +5,21 @@ import { UsuariosModule } from '../usuarios/usuarios.module';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { UsuariosService } from '../usuarios/usuarios.service';
-import { JwtStrategy } from '../../core/strategy/jwt.strategy';
+import { JwtStrategy } from '../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../core/guards/jwt-auth.guard';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
     UsuariosModule,
     PassportModule.register({ defaultStrategy: 'jwt' }),
-    JwtModule.register({
-      secret: 'valorant',
-      signOptions: { expiresIn: '1d' }
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        secret: config.getOrThrow<string>('JWT_SECRET'),
+        signOptions: { expiresIn: '1h' }
+      })
     })
   ],
   controllers: [AuthController],
