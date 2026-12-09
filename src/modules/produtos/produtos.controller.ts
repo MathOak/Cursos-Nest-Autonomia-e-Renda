@@ -12,6 +12,7 @@ import {
   Put,
   Query,
   UploadedFile,
+  UseGuards,
   UseInterceptors
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -23,6 +24,10 @@ import { ProdutosService } from './produtos.service';
 import { CreateProdutoDto } from './dto/create-produto.dto';
 import { UpdateProdutoDto } from './dto/update-produto.dto';
 import { FiltroProdutoDto } from './dto/filtro-produto.dto';
+import { RolesGuard } from '../../core/guards/roles.guards';
+import { Public } from '../../core/decorators/public.decorator';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { Role } from '../auth/enums/role.enum';
 
 const ensureUploadDir = (): string => {
   const uploadDir = join(process.cwd(), 'uploads', 'produtos');
@@ -44,9 +49,11 @@ const deleteFileIfExists = (filePath?: string | null): void => {
 };
 
 @Controller('produtos')
+@UseGuards(RolesGuard)
 export class ProdutosController {
   constructor(private readonly produtosService: ProdutosService) {}
 
+  @Public()
   @Get()
   async findAll(@Query() filtros: FiltroProdutoDto) {
     return await this.produtosService.findAll(filtros);
@@ -57,7 +64,7 @@ export class ProdutosController {
     console.log(`Filtrando por: ${categoria}`);
     return this.produtosService.findAllByCategory(categoria);
   }
-
+  @Roles(Role.ADMIN)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.produtosService.findOne(id);

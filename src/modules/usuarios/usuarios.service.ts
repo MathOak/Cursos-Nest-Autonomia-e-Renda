@@ -26,7 +26,7 @@ export class UsuariosService {
   async buscarPorEmailComSenha(email: string) {
     return await this.usuarioModel
       .findOne({ email })
-      .select('_id nome email senha')
+      .select('_id nome email senha roles')
       .exec();
   }
 

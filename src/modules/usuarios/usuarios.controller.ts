@@ -10,6 +10,7 @@ import {
 import { UsuariosService } from './usuarios.service';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
+import { Public } from '../../core/decorators/public.decorator';
 
 @Controller('usuarios')
 export class UsuariosController {
@@ -17,6 +18,11 @@ export class UsuariosController {
 
   @Post()
   async create(@Body() createUsuarioDto: CreateUsuarioDto) {
+    return await this.usuariosService.create(createUsuarioDto);
+  }
+  @Public()
+  @Post('cadastro')
+  async cadastro(@Body() createUsuarioDto: CreateUsuarioDto) {
     return await this.usuariosService.create(createUsuarioDto);
   }
 

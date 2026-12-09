@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 import * as bcrypt from 'bcrypt';
+import { Role } from '../../auth/enums/role.enum';
 
 @Schema({ timestamps: true })
 export class Usuario {
@@ -12,6 +13,9 @@ export class Usuario {
   senha!: string;
   @Prop({ default: true })
   ativo!: boolean;
+
+  @Prop({ type: [String], enum: Role, default: [Role.USER] })
+  roles!: Role[];
 }
 
 export type UsuarioDocument = HydratedDocument<Usuario>;
