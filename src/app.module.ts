@@ -18,7 +18,8 @@ import { JwtAuthGuard } from './core/guards/jwt-auth.guard';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        uri: config.get<string>('MONGO_DB_URI'),
+        uri: `${config.get<string>('MONGO_DB_URI')}`,
+        dbName: `${config.get<string>('MONGO_DB_NAME')}`,
         onConnectionCreate: (connection: Connection) => {
           connection.on('connected', () => {
             console.log('Banco conectado');
