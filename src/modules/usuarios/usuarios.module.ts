@@ -10,6 +10,6 @@ import { Usuario, UsuarioSchema } from './schemas/usuarios.schema';
   ],
   controllers: [UsuariosController],
   providers: [UsuariosService],
-  exports: [MongooseModule]
+  exports: [MongooseModule, UsuariosService]
 })
 export class UsuariosModule {}

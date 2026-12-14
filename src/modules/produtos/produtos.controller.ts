@@ -49,7 +49,6 @@ const deleteFileIfExists = (filePath?: string | null): void => {
 };
 
 @Controller('produtos')
-@UseGuards(RolesGuard)
 export class ProdutosController {
   constructor(private readonly produtosService: ProdutosService) {}
 
@@ -60,17 +59,18 @@ export class ProdutosController {
   }
 
   @Get('filtrar')
+  @Public()
   filterByCategory(@Query('categoria') categoria: string) {
     console.log(`Filtrando por: ${categoria}`);
     return this.produtosService.findAllByCategory(categoria);
   }
-  @Roles(Role.ADMIN)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.produtosService.findOne(id);
   }
 
   @Post()
+  @Roles(Role.ADMIN, Role.OPERADOR)
   @HttpCode(201)
   async create(@Body() createProdutoDto: CreateProdutoDto) {
     return await this.produtosService.createOne(createProdutoDto);
@@ -78,6 +78,7 @@ export class ProdutosController {
 
   // Fluxo padrão: arquivos até 5MB. Limite pequeno para evitar peso excessivo.
   @Post(':id/imagem')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   @UseInterceptors(
     FileInterceptor('imagem', {
       limits: {
@@ -144,6 +145,7 @@ export class ProdutosController {
 
   // Fluxo específico para imagens maiores, com limite mais alto e ajuste de qualidade.
   @Post(':id/imagem-grande')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   @UseInterceptors(
     FileInterceptor('imagem', {
       limits: {
@@ -202,6 +204,7 @@ export class ProdutosController {
 
   // Remove a imagem do produto e apaga o arquivo físico do disco.
   @Delete(':id/imagem')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   @HttpCode(204)
   async removeImagem(@Param('id') id: string): Promise<void> {
     const produto = await this.produtosService.findOne(id);
@@ -213,26 +216,31 @@ export class ProdutosController {
   }
 
   @Put(':id')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   update(@Param('id') id: string, @Body() dto: UpdateProdutoDto) {
     return this.produtosService.updateOne(id, dto);
   }
 
   @Patch('finalizar-compra/:id')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   async finalizarCompra(@Param('id') id: string) {
     return await this.produtosService.updateProductWhenFinished(id);
   }
 
   @Patch('desativar/:id')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   async desativarProduto(@Param('id') id: string) {
     return await this.produtosService.updateProductDisable(id);
   }
 
   @Patch('ativar/:id')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   async ativarProduto(@Param('id') id: string) {
     return await this.produtosService.updateProductActive(id);
   }
 
   @Patch(':id')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   async updatePartial(
     @Param('id') id: string,
     @Body() dto: Partial<UpdateProdutoDto>
@@ -241,12 +249,14 @@ export class ProdutosController {
   }
 
   @Delete(':id')
+  @Roles(Role.ADMIN, Role.OPERADOR)
   @HttpCode(204)
   async softDelete(@Param('id') id: string): Promise<void> {
     await this.produtosService.updateProductDisable(id);
   }
 
   @Delete('hard/:id')
+  @Roles(Role.ADMIN)
   @HttpCode(204)
   async hardDelete(@Param('id') id: string): Promise<void> {
     await this.produtosService.remove(id);

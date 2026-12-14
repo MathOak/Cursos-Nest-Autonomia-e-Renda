@@ -1,4 +1,10 @@
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MinLength
+} from 'class-validator';
 
 export class CreateUsuarioDto {
   @IsString()
@@ -10,4 +16,13 @@ export class CreateUsuarioDto {
   @IsString()
   @MinLength(6)
   senha!: string;
+  @IsOptional()
+  @IsString()
+  cpf?: string;
+  @IsOptional()
+  @IsString()
+  enderecoEntrega?: string;
+  @IsOptional()
+  @IsString()
+  termoVersaoAceita?: string;
 }
